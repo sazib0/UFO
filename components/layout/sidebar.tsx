@@ -43,7 +43,11 @@ const sidebarItems: { label: string; items: SidebarItem[] }[] = [
         label: "Accounting & Bookkeeping",
         href: "/accounting",
       },
-
+      {
+        icon: BarChart3,
+        label: "FP&A",
+        href: "/fpa",
+      },
       {
         icon: Receipt,
         label: "Tax Management",
@@ -83,7 +87,7 @@ const sidebarItems: { label: string; items: SidebarItem[] }[] = [
   },
 ];
 
-export function () {
+export function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
 
@@ -124,7 +128,7 @@ export function () {
                   href={item.href}
                   className={cn(
                     "flex items-center px-3 py-2 text-sm transition-colors",
-                    pathname === item.f
+                    pathname === item.href
                       ? "bg-accent text-accent-foreground"
                       : "hover:bg-accent hover:text-accent-foreground",
                     collapsed ? "justify-center" : "justify-start"
