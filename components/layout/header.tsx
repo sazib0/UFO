@@ -1,6 +1,6 @@
 "use client";
 
-import { Bell, HelpCircle, Search, User } from "lucide-react";
+import { HelpCircle, Search, User } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,6 +11,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { NotificationDropdown } from "./notifications/notification-dropdown";
+import Link from "next/link";
 
 export function Header() {
   return (
@@ -28,22 +31,18 @@ export function Header() {
         </div>
       </div>
       <div className="flex items-center gap-4">
-        <Button
-          variant="ghost"
-          size="icon"
-          className="relative"
-          aria-label="Notifications"
-        >
-          <Bell className="h-5 w-5" />
-          <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-destructive" />
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Help"
-        >
-          <HelpCircle className="h-5 w-5" />
-        </Button>
+        <ThemeToggle />
+        <NotificationDropdown />
+        <Link href="/help">
+          <Button
+            variant="ghost"
+            size="icon"
+            className="hover:bg-accent"
+            aria-label="Help Center"
+          >
+            <HelpCircle className="h-5 w-5" />
+          </Button>
+        </Link>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button

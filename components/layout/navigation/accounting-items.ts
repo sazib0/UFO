@@ -1,0 +1,50 @@
+import {
+  Home,
+  BookOpen,
+  FileText,
+  ArrowRightLeft,
+  DollarSign,
+  CircleDollarSign,
+  RefreshCcw,
+  Wallet,
+  FileBarChart,
+  History,
+  FormInput,
+  Calculator,
+} from "lucide-react";
+import { SidebarItem } from "@/types/navigation";
+
+export const accountingItems: SidebarItem = {
+  icon: Calculator,
+  label: "Accounting & Bookkeeping",
+  href: "/accounting",
+  subItems: [
+    { icon: Home, label: "Dashboard", href: "/accounting" },
+    { icon: BookOpen, label: "Chart of Accounts", href: "/accounting/chart-of-accounts" },
+    { icon: FileText, label: "General Ledger", href: "/accounting/general-ledger" },
+    { icon: ArrowRightLeft, label: "Transactions", href: "/accounting/transactions" },
+    { icon: DollarSign, label: "Accounts Payable", href: "/accounting/accounts-payable" },
+    { icon: CircleDollarSign, label: "Accounts Receivable", href: "/accounting/accounts-receivable" },
+    { icon: RefreshCcw, label: "Bank Reconciliation", href: "/accounting/bank-reconciliation" },
+    { icon: Wallet, label: "Expense Management", href: "/accounting/expense-management" },
+    { icon: FileBarChart, label: "Financial Reports", href: "/accounting/financial-reports" },
+    { icon: History, label: "Audit Trail", href: "/accounting/audit-trail" },
+    {
+      icon: FormInput,
+      label: "Forms",
+      href: "/accounting/forms",
+      subItems: [
+        { icon: FormInput, label: "New Transaction", href: "/accounting/forms/new-transaction" },
+        { icon: FormInput, label: "Bill Entry", href: "/accounting/forms/bill-entry" },
+        { icon: FormInput, label: "Invoice Entry", href: "/accounting/forms/invoice-entry" },
+        { icon: FormInput, label: "Payment Entry", href: "/accounting/forms/payment-entry" },
+        { icon: FormInput, label: "Journal Entry", href: "/accounting/forms/journal-entry" },
+        { icon: FormInput, label: "Expense Claim", href: "/accounting/forms/expense-claim" },
+        { icon: FormInput, label: "Bank Statement Import", href: "/accounting/forms/bank-statement-import" },
+        { icon: FormInput, label: "Account Setup", href: "/accounting/forms/account-setup" },
+        { icon: FormInput, label: "Budget Allocation", href: "/accounting/forms/budget-allocation" },
+        { icon: FormInput, label: "Recurring Transaction Setup", href: "/accounting/forms/recurring-transaction" },
+      ],
+    },
+  ],
+};
